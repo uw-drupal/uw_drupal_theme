@@ -100,6 +100,11 @@ function uw_drupal_theme_preprocess_page(array &$variables): void {
   $variables['site_name'] = $config->get('name');
   $variables['site_slogan'] = $config->get('slogan');
 
+  // Don't create a placeholder for sidebar menu if it has no menu items to show.
+  if (isset($variables['page']['sidebar_first']['uw_drupal_theme_uwsidebarmenu'])) {
+    $variables['page']['sidebar_first']['uw_drupal_theme_uwsidebarmenu']['#create_placeholder'] = FALSE;
+  }
+
   $variables['uw_top_links_to_dropdowns'] = theme_get_setting('top_links_to_dropdowns');
 
   // Load the default search option out of settings.

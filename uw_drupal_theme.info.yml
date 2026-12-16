@@ -7,6 +7,9 @@ base theme: false
 
 enforce_prop_schemas: true
 
+dependencies:
+  - drupal:twig_tweak
+
 libraries:
   - uw_drupal_theme/bootstrap
   - uw_drupal_theme/global-styling
@@ -23,4 +26,3 @@ regions:
   sidebar_first: "Primary"
   sidebar_second: "Secondary"
   uwfooter: "UW Footer"
-

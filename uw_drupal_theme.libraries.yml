@@ -20,6 +20,7 @@ global-styling:
 
 bootstrap:
   js:
+    js/libs/jquery.min.js: { minified: true, weight: -21 }
     js/libs/popper.min.js: { minified: true, weight: -19 }
     js/libs/bootstrap.min.js: { minified: true, weight: -20 }
   dependencies:
