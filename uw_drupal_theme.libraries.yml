@@ -48,4 +48,3 @@ top-links-to-dropdowns:
     js/top-links-to-dropdowns.js: {}
   dependencies:
     - core/jquery
-
