@@ -6,11 +6,16 @@
  */
 
 /**
- * Modifies UW Drupal Theme config variables by removing bootstrap_barrio
- * theme config keys, renaming keys starting with uw_drupal_theme_* and adding
- * new config keys available with latest version.
+ * Modifies UW Drupal Theme config variables.
+ *
+ * Removes bootstrap_barrio theme config keys, renaming keys starting
+ * with uw_drupal_theme_* and adding new config keys available with latest
+ * version.
+ *
+ * @return string
+ *   A message to display after the update has completed.
  */
-function uw_drupal_theme_post_update_config_v0_to_v1():string {
+function uw_drupal_theme_post_update_config_v0_to_v1(): string {
   $config = \Drupal::service('config.factory')->getEditable('uw_drupal_theme.settings');
 
   $config_key_mapping = [
@@ -133,8 +138,8 @@ function uw_drupal_theme_post_update_config_v0_to_v1():string {
   ];
 
   foreach ($config_key_mapping as $key) {
-    // Work through keys that are changing. Get the preexisting value, set a new key/value pair. Remove
-    // the original key.
+    // Work through keys that are changing. Get the preexisting value, set a
+    // new key/value pair. Remove the original key.
     if ($key[1] === "changekey") {
       // Check that this key is in the config.
       if ($config->get($key[0]) !== NULL) {
@@ -142,13 +147,15 @@ function uw_drupal_theme_post_update_config_v0_to_v1():string {
         // Handle up_drupal_theme_hero_image_other_default as a special case.
         if ($key[0] === 'uw_drupal_theme_hero_image_other_default') {
           $val = $config->get($key[0]);
-          // Invert the value. This is coded incorrectly in the 0.0.4 (old) version.
-          $new_val = (int)!$val;
+          // Invert the value. This is coded incorrectly in the 0.0.4
+          // (old) version.
+          $new_val = (int) !$val;
           // Set the value.
           $config->set($new_key, $new_val)->save();
           // Clear the old value.
           $config->clear($key[0])->save();
-        } else {
+        }
+        else {
           // Otherwise do regular.
           // Set the new key with the old value.
           $config->set($new_key, $config->get($key[0]))->save();

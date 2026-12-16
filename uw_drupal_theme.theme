@@ -13,7 +13,7 @@ use Drupal\Component\Render\MarkupInterface;
 /**
  * UW colors.
  */
-abstract class UwColor {
+abstract class UwDrupalThemeUwColor {
   const PURPLE = '#4b2e83';
   const GOLD = '#b7a57a';
   const METALLIC_GOLD = '#85754d';
@@ -91,14 +91,22 @@ function uw_drupal_theme_preprocess_page(array &$variables): void {
 
   // shib_auth_get_login_link is the function for the new D9+ shib module
   // Jeanna Vogt worked on.
-  // $variables['show_shib_link'] = function_exists('shib_auth_get_login_link') ? shib_auth_get_login_link() : FALSE;
-  // $variables['login_link'] = $variables['show_shib_link'] ? 'super cool link' : Url::fromUri('internal:/user/login')->toString();
+  // $variables['show_shib_link'] = function_exists('shib_auth_get_login_link')
+  // ? shib_auth_get_login_link() : FALSE;
+  // $variables['login_link'] = $variables['show_shib_link'] ?
+  // 'super cool link' : Url::fromUri('internal:/user/login')->toString();
   $variables['login_url'] = theme_get_setting('login_url');
 
   // Load the site name out of configuration.
   $config = \Drupal::config('system.site');
   $variables['site_name'] = $config->get('name');
   $variables['site_slogan'] = $config->get('slogan');
+
+  // Don't create a placeholder for sidebar menu if it has no menu
+  // items to show.
+  if (isset($variables['page']['sidebar_first']['uw_drupal_theme_uwsidebarmenu'])) {
+    $variables['page']['sidebar_first']['uw_drupal_theme_uwsidebarmenu']['#create_placeholder'] = FALSE;
+  }
 
   $variables['uw_top_links_to_dropdowns'] = theme_get_setting('top_links_to_dropdowns');
 
@@ -198,7 +206,6 @@ function uw_drupal_theme_preprocess_page(array &$variables): void {
  */
 function uw_drupal_theme_theme_suggestions_block_alter(array &$suggestions, array $variables) {
   if (!empty($variables['elements']['#id'])) {
-//    kint($variables['elements']);
     /** @var \Drupal\block\BlockInterface $block */
     $block = \Drupal::entityTypeManager()->getStorage('block')->load($variables['elements']['#id']);
     $suggestions[] = 'block__' . $variables['elements']['#base_plugin_id'] . '__' . $variables['elements']['#derivative_plugin_id'] . '__' . $block->getRegion();
@@ -234,7 +241,7 @@ function uw_drupal_theme_preprocess_block(array &$variables): void {
       ->load($variables['elements']['#id']);
     if ($block) {
       $region = $block->getRegion();
-    // If this is the uwsidebarmenu block then we build the menu.
+      // If this is the uwsidebarmenu block then we build the menu.
       if ($variables['base_plugin_id'] === 'system_menu_block') {
         $variables['content']['#attributes']['region'] = $region;
         if ($region === 'sidebar_first') {
@@ -242,11 +249,10 @@ function uw_drupal_theme_preprocess_block(array &$variables): void {
           $variables['base_path'] = base_path();
           $variables['content'] = _uw_drupal_theme_build_uw_sidebar_menu();
 
-          // If we have sidebar menu items, find the title of the top-level item,
-          // so it's available in the block.
+          // If we have sidebar menu items, find the title of the top-level
+          // item, so it's available in the block.
           // This is so we can set the aria-label of the <nav> landmark with it.
           if ($variables['content']) {
-            // @Todo: find a better way to do this.
             $pattern = '/^menu_link_content:/';
             $items_keys = array_keys($variables['content']['#items']);
             $result = preg_grep($pattern, $items_keys);
@@ -283,13 +289,16 @@ function uw_drupal_theme_preprocess_form_element(&$variables): void {
       case 'checkbox':
         $variables['customtype'] = theme_get_setting('input_checkbox');
         break;
+
       case 'radio':
         $variables['customtype'] = theme_get_setting('input_radio');
         break;
+
       case 'managed_file':
         $variables['customtype'] = theme_get_setting('input_file');
         $variables['input_attributes'] = new Attribute($variables['element']['#attributes']);
         break;
+
       default:
         break;
     }
@@ -398,7 +407,8 @@ function uw_drupal_theme_preprocess_image(array &$variables): void {
     $img_class = 'img-fluid';
     if (isset($variables['attributes']['class'])) {
       $variables['attributes']['class'][] = $img_class;
-    } else {
+    }
+    else {
       $variables['attributes']['class'] = $img_class;
     }
   }
@@ -577,16 +587,16 @@ function _uw_drupal_theme_walk_tree(array $build_items, $menuLinkPluginId): arra
 function _uw_drupal_theme_get_text_shadow($color) {
   $retval = '';
   switch ($color) {
-    case UwColor::WHITE:
-    case UwColor::LIGHT_GREY:
-    case UwColor::GOLD:
-    case UwColor::PURPLE:
-    case UwColor::METALLIC_GOLD:
+    case UwDrupalThemeUwColor::WHITE:
+    case UwDrupalThemeUwColor::LIGHT_GREY:
+    case UwDrupalThemeUwColor::GOLD:
+    case UwDrupalThemeUwColor::PURPLE:
+    case UwDrupalThemeUwColor::METALLIC_GOLD:
       $retval = theme_get_setting('text_shadow_black');
       break;
 
-    case UwColor::DARK_GREY:
-    case UwColor::BLACK:
+    case UwDrupalThemeUwColor::DARK_GREY:
+    case UwDrupalThemeUwColor::BLACK:
       $retval = theme_get_setting('text_shadow_white');
       break;
 
