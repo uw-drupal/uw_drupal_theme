@@ -108,12 +108,17 @@ function uw_drupal_theme_preprocess_page(array &$variables): void {
     $variables['page']['sidebar_first']['uw_drupal_theme_uwsidebarmenu']['#create_placeholder'] = FALSE;
   }
 
-  // Get blocks in the quicklinks region for the active theme. Includes hidden and disabled blocks.
-  $quicklink_blocks = \Drupal::entityTypeManager()->getStorage('block')->loadByProperties([
-    'theme' => \Drupal::theme()->getActiveTheme()->getName(),
-    'region' => 'quicklinks',
-  ]);
-  $variables['quicklinks_show'] = !empty($quicklink_blocks);
+  // Don't create a placeholder for QuickLinks region blocks if there is
+  // no content to show.
+  if (isset($variables['page']['quicklinks'])) {
+    foreach ($variables['page']['quicklinks'] as $key => &$block) {
+      // Skip render array properties such as #theme_wrappers.
+      if (!str_starts_with((string) $key, '#') && is_array($block)) {
+        $block['#create_placeholder'] = FALSE;
+      }
+    }
+    unset($block);
+  }
 
   $variables['uw_top_links_to_dropdowns'] = theme_get_setting('top_links_to_dropdowns');
 

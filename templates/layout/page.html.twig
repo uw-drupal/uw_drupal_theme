@@ -91,22 +91,24 @@
  * @see html.html.twig
  */
 #}
+{# Determine if we're showing the sidebar. #}
 {% if page.sidebar_first|render|striptags|trim|length <= 1 %}
   {% set sidebar_first = false %}
 {% else %}
   {% set sidebar_first = page.sidebar_first|render %}
 {% endif %}
 {% set sidebar = (sidebar_first or page.sidebar_second) ? true : false %}
-{% if page.quicklinks|render|striptags|trim|length >=1 %}
-  {% set quicklinks_show = true %}
-{% endif %}
+
+{# Determine if we're showing quicklinks. #}
+{% set quicklinks_markup = page.quicklinks|render %}
+{% set quicklinks_show = quicklinks_markup|striptags|trim is not empty %}
 
 {% include '@uw_drupal_theme/includes/uwsearcharea.html.twig' %}
 
 <div id="page" class="site">
   {% if quicklinks_show %}
     <nav id="quicklinks" aria-label="quick links" aria-hidden="true">
-      {{ page.quicklinks }}
+      {{ quicklinks_markup }}
     </nav>
   {% endif %}
   <div id="page-inner">
