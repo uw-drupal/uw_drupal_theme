@@ -3,7 +3,7 @@
 // Addresses #quicklinks region styles for the Drupal contextual links.
 // uw_wp_theme styles take precedence without the below overrides.
 #page {
-  #quicklinks {
+  #quicklinks, #site-navigation {
     .contextual {
       ul {
         margin: 0;
@@ -13,9 +13,17 @@
             a {
               font-family: 'Open Sans', sans-serif;
               font-size: small;
+              font-weight: 400;
               color: #333;
               line-height: 0.8em;
-              margin-left: 0;
+              margin: 0.25em 0;
+              padding: 0.4em 0.6em;
+              &:visited {
+                padding: 0;
+              }
+              &:after {
+                background: none;
+              }
             }
           }
         }
