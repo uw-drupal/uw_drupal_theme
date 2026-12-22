@@ -1,1 +1,43 @@
-// Styles for editor experience when viewing front-end and logged in
+// Styles for editor experience when viewing front-end and logged in.
+
+// Addresses #quicklinks region styles for the Drupal contextual links.
+// uw_wp_theme styles take precedence without the below overrides.
+#page {
+  #quicklinks {
+    .contextual {
+      ul {
+        margin: 0;
+        &.contextual-links {
+          li {
+            padding: 0;
+            a {
+              font-family: 'Open Sans', sans-serif;
+              font-size: small;
+              color: #333;
+              line-height: 0.8em;
+              margin-left: 0;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Override font family for contextual-links, everywhere else.
+.contextual-region {
+  .contextual {
+    ul {
+      &.contextual-links {
+        li {
+          a {
+            font-family: 'Open Sans', sans-serif;
+            &:hover, &:focus {
+              text-decoration: underline;
+            }
+          }
+        }
+      }
+    }
+  }
+}

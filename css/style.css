@@ -36544,6 +36544,26 @@ ul.shortcode-blogroll-mini {
 #enhanced-preview a:hover span {
   display: block
 }
+#page #quicklinks .contextual ul {
+  margin: 0
+}
+#page #quicklinks .contextual ul.contextual-links li {
+  padding: 0
+}
+#page #quicklinks .contextual ul.contextual-links li a {
+  font-family: "Open Sans",sans-serif;
+  font-size: small;
+  color: #333;
+  line-height: .8em;
+  margin-left: 0
+}
+.contextual-region .contextual ul.contextual-links li a {
+  font-family: "Open Sans",sans-serif
+}
+.contextual-region .contextual ul.contextual-links li a:focus,
+.contextual-region .contextual ul.contextual-links li a:hover {
+  text-decoration: underline
+}
 .block-page-title-block .entry-header {
   margin-top: 1.5rem!important
 }
