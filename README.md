@@ -1,6 +1,6 @@
 # UW Drupal theme
 
-![UW Drupal theme v1.0.0](https://img.shields.io/static/v1?label=version&message=v1.0.0)
+![UW Drupal theme v1.1.0](https://img.shields.io/static/v1?label=version&message=v1.1.0)
 
 This is a port of the [UW WordPress Theme](https://github.com/uweb/uw_wp_theme) which utilizes Bootstrap 4 built by the UMAC web team.
 
@@ -62,6 +62,7 @@ There are two Single Directory Components available with the theme. Although not
 4. Uninstall Bootstrap Barrio (go to `/admin/appearance`). After uninstalling, you can remove the `bootstrap_barrio` directory from `/web/themes/contrib` in the file system.
 
 ## History
+- 2026-12-22: Released a version 1.1.0; includes D11 compatibility.
 - 2026-04-13: Released a version 1.0.0
   - Dependency on Bootstrap Barrio 5.1.x theme removed
   - CSS and template updates align with uw_wp_theme v3.6.3
