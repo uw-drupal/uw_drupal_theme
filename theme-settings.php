@@ -526,7 +526,10 @@ function uw_drupal_theme_form_system_theme_settings_alter(&$form, FormStateInter
     '#title' => t('Button with outline format'),
     '#default_value' => theme_get_setting('button_outline'),
     '#description' => t('Use <code>.btn-default-outline</code> class. See @bootstrap_outline_buttons_link.', [
-      '@bootstrap_outline_buttons_link' => Link::fromTextAndUrl('Outline buttons in the Bootstrap 4 documentation', Url::fromUri('https://getbootstrap.com/docs/4.6/components/buttons/', ['absolute' => TRUE, 'fragment' => 'outline-buttons']))->toString(),
+      '@bootstrap_outline_buttons_link' => Link::fromTextAndUrl(
+        'Outline buttons in the Bootstrap 4 documentation',
+        Url::fromUri('https://getbootstrap.com/docs/4.6/components/buttons/',
+        ['absolute' => TRUE, 'fragment' => 'outline-buttons']))->toString(),
     ]),
   ];
 
