@@ -13,38 +13,29 @@ global-styling:
       css/style.css: { }
   dependencies:
     - core/drupal
-    - core/jquery
-    - core/drupalSettings
     - core/internal.backbone
     - core/internal.underscore
 
 bootstrap:
   js:
-    js/libs/jquery.min.js: { minified: true, weight: -21 }
     js/libs/popper.min.js: { minified: true, weight: -19 }
     js/libs/bootstrap.min.js: { minified: true, weight: -20 }
   dependencies:
+    - core/jquery
     - core/popperjs
 
 search:
   js:
     js/2014/search.js: {}
   dependencies:
-    - core/jquery
-    - core/drupal
     - core/drupalSettings
 
 searchtoggleonly:
   js:
     js/2014/searchtoggleonly.js: {}
-  dependencies:
-    - core/jquery
-    - core/drupal
-    - core/drupalSettings
 
 top-links-to-dropdowns:
   version: 1.x
   js:
     js/top-links-to-dropdowns.js: {}
-  dependencies:
-    - core/jquery
+

@@ -1,14 +1,12 @@
 name: "UW Drupal Theme"
 type: theme
 description: 'A Bootstrap based theme. Styles based on <a href="https://github.com/uweb/uw_wp_theme">UW WordPress theme</a> (uw_wp_theme) by the UW Marketing & Communications Web Team.'
-version: 1.1.0
-core_version_requirement: ^10 || ^11
+version: 1.0.0
+core: 9.x
+core_version_requirement: ^9 || ^10
 base theme: false
 
 enforce_prop_schemas: true
-
-dependencies:
-  - drupal:twig_tweak
 
 libraries:
   - uw_drupal_theme/bootstrap
@@ -26,3 +24,4 @@ regions:
   sidebar_first: "Primary"
   sidebar_second: "Secondary"
   uwfooter: "UW Footer"
+
